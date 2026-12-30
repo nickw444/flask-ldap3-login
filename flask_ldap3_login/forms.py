@@ -47,7 +47,9 @@ class LDAPLoginForm(FlaskForm):
 
         else:
             self.user = None
+            self.username.errors = list(self.username.errors)
             self.username.errors.append("Invalid Username/Password.")
+            self.password.errors = list(self.password.errors)
             self.password.errors.append("Invalid Username/Password.")
             return False
 

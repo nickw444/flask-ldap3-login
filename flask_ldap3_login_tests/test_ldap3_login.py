@@ -284,6 +284,13 @@ class LDAPLoginFormTestCase(BaseTestCase):
             form = LDAPLoginForm(username="nick@nickwhyte.com", password="fake1234")
             self.assertFalse(form.validate())
 
+    def test_validate_ldap_directly_with_invalid_credentials(self):
+        with self.app.test_request_context():
+            form = LDAPLoginForm(username="nick@nickwhyte.com", password="fake1234")
+            self.assertFalse(form.validate_ldap())
+            self.assertIn("Invalid Username/Password.", form.username.errors)
+            self.assertIn("Invalid Username/Password.", form.password.errors)
+
 
 @mock.patch("ldap3.ServerPool", new=ServerPool)
 @mock.patch("ldap3.Server", new=Server)
